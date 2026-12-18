@@ -12,3 +12,6 @@ English/French links on gateway and portal; language preference is local. Privac
 
 ## v0.9
 Upload all files to the existing GitHub Pages root. New bilingual overview, terms, methodology and accessibility pages. Accept both gateway conditions and select Executive sample for a read-only fictional dataset. Reports support browser Print / Save PDF; no direct PDF generator. No shared backend or credential verification. Privacy contact remains unappointed. Test camera, both languages, sample mode, local submission, report printing and logout before presentation.
+
+## CSV exchange v1.0
+Open F3 in the regular demo session, choose sample-records.csv, review the preview, confirm privacy and import. Exact matching records are skipped. F4 counts imported submissions, not verified deaths. Export CSV for backup; spreadsheet formula-like cells are prefixed with an apostrophe for safety. Import accepts UTF-8, six named columns, up to 5000 rows and 2 MB. English classification values in sample are required even in French UI. Storage is local, not immutable or shared. Read-only sample session cannot import.
