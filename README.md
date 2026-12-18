@@ -15,3 +15,9 @@ Upload all files to the existing GitHub Pages root. New bilingual overview, term
 
 ## CSV exchange v1.0
 Open F3 in the regular demo session, choose sample-records.csv, review the preview, confirm privacy and import. Exact matching records are skipped. F4 counts imported submissions, not verified deaths. Export CSV for backup; spreadsheet formula-like cells are prefixed with an apostrophe for safety. Import accepts UTF-8, six named columns, up to 5000 rows and 2 MB. English classification values in sample are required even in French UI. Storage is local, not immutable or shared. Read-only sample session cannot import.
+
+## v1.1 administration
+Open admin.html directly or use F6 on the gateway/portal. CSV import/export is now separate from F3. The console is public and local-only, not authenticated. Leave read-only sample mode using the provided button before importing. Import the included sample CSV, confirm consent and save; then enter the regular local demo (not the read-only executive sample) to see records in F3/F4. No shared database or actual administrator security. Upload all files together.
+
+## v1.2 CSV capacity
+No application-imposed CSV file-size or row-count cap. Repeated imports merge exact unique records. Browser memory and localStorage quota still limit capacity; failed saves do not commit. Export backups regularly. Large files may slow or exhaust browser memory. Fictional or de-identified data only.
