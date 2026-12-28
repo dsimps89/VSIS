@@ -1,0 +1,26 @@
+name: VSIS macOS
+on:
+  push:
+    branches: [vsis-mac-20261228]
+    paths: ['justice-desktop/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify, compile and mount the disk image
+        working-directory: justice-desktop
+        run: |
+          node checks.cjs
+          bash package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VSIS-macOS
+          path: justice-desktop/out/VSIS.dmg
+          if-no-files-found: error
