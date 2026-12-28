@@ -21,6 +21,7 @@ assert.equal(isolate(f,new Uint8Array(f.length),120).size,20800)
 
 `,ctx)
 vm.runInNewContext(code+`
+go(10);assert.equal(scoresFor(priorities).length,7);assert($("robust").innerHTML.includes("sensitivity"))
 go(6)
 assert($('app').innerHTML.includes("Create invitation"))
 const demoPacket=JSON.stringify({id:'2b50d9ca-e311-454f-92db-3b6a0e9af9d0',time:1777730000000,name:'Sample',version:1,csv:demo})

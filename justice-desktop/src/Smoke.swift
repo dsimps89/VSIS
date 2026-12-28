@@ -7,7 +7,8 @@ class Check:NSObject,WKNavigationDelegate {
         let code = """
         (()=>{
           const headings=[]
-          for(let i=0;i<10;i++){go(i);headings.push(document.querySelector('h1').textContent)}
+          for(let i=0;i<11;i++){go(i);headings.push(document.querySelector('h1').textContent)}
+          go(10);if(!document.getElementById("robust").textContent.includes("sensitivity"))throw Error("Missing weight sensitivity")
           go(7);document.getElementById('sample').click()
           const shadow=document.getElementById('atlasFrame').shadowRoot
           if(!shadow.getElementById('register').innerText.includes('16:05')||!shadow.getElementById('terrain').childElementCount) throw Error('Evidence comparison failed')
