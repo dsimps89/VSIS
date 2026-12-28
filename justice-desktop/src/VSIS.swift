@@ -2,7 +2,71 @@ import AppKit
 import LocalAuthentication
 import WebKit
 
+import AVFoundation
+import CoreImage
+final class OpticalCapture: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+    private let session=AVCaptureSession()
+    private let queue=DispatchQueue(label:"VSIS.Camera")
+    private let engine=CIContext(options:nil)
+    private var last=Double.zero
+    var handler:((String?)->Void)?
+    func start(){
+        queue.async {
+            let output=AVCaptureVideoDataOutput()
+            guard let device=AVCaptureDevice.default(for:.video),let input=try? AVCaptureDeviceInput(device:device),self.session.canAddInput(input) else {self.emit(nil);return}
+            if self.session.canSetSessionPreset(.vga640x480){self.session.sessionPreset = .vga640x480}
+            self.session.addInput(input)
+            guard self.session.canAddOutput(output) else {self.emit(nil);return}
+            output.alwaysDiscardsLateVideoFrames=true
+            output.setSampleBufferDelegate(self,queue:self.queue)
+            self.session.addOutput(output)
+            self.session.startRunning()
+        }
+    }
+    func stop(){ queue.async {self.session.stopRunning()} }
+    func emit(_ s:String?){DispatchQueue.main.async {self.handler?(s)}}
+    func captureOutput(_ output:AVCaptureOutput,didOutput buffer:CMSampleBuffer,from connection:AVCaptureConnection){
+        let t=ProcessInfo.processInfo.systemUptime
+        guard t-last>0.11, let pb=CMSampleBufferGetImageBuffer(buffer) else {return}
+        last=t
+        let raw=CIImage(cvPixelBuffer:pb).oriented(.upMirrored)
+        let image=raw.transformed(by:CGAffineTransform(scaleX:320/raw.extent.width,y:240/raw.extent.height))
+        if let bytes=engine.jpegRepresentation(of:image,colorSpace:CGColorSpaceCreateDeviceRGB(),options:[:]){
+            emit(bytes.base64EncodedString())
+        }
+    }
+}
+
 final class Workspace: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMessageHandler, WKDownloadDelegate, WKNavigationDelegate {
+    private var optical:OpticalCapture?
+    private var cameraRequest=0
+    func stopCamera(){
+        cameraRequest += 1
+        optical?.stop()
+        optical=nil
+    }
+    func beginCamera(){
+        stopCamera()
+        let id=cameraRequest
+        AVCaptureDevice.requestAccess(for:.video){allowed in
+            DispatchQueue.main.async {
+                guard self.cameraRequest==id else {return}
+                guard allowed else { self.web.evaluateJavaScript("nativeError('Camera permission denied. Choose a photo or enable Camera for VSIS in System Settings.')");return }
+                let capture=OpticalCapture()
+                self.optical=capture
+                capture.handler={ [weak self] image in
+                    guard let owner=self,owner.cameraRequest==id else {return}
+                    if let image=image {
+                        owner.web.callAsyncJavaScript("return nativeImage(frame)",arguments:["frame":image],in:nil,in:.page,completionHandler:nil)
+                    }else{
+                        owner.web.evaluateJavaScript("nativeError('Camera unavailable. Try photo mode.')")
+                    }
+                }
+                capture.start()
+            }
+        }
+    }
+
     var folder: URL?
     let folderQueue = DispatchQueue(label: "VSIS.folder")
     func notify(_ value: [String:Any]) {
@@ -10,8 +74,19 @@ final class Workspace: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMe
     }
     func exchange(_ message: WKScriptMessage) {
         guard let dict = message.body as? [String:Any], let action = dict["action"] as? String,
-          let text = dict["payload"] as? String, text.utf8.count <= 30000 else {return}
+          let text = dict["payload"] as? String, text.utf8.count <= 5000000 else {return}
         switch action {
+        case "cameraOn":beginCamera()
+        case "cameraOff":stopCamera()
+        case "evidence":
+            guard let file=try? JSONDecoder().decode([String:String].self,from:Data(text.utf8)),let body=file["body"],let name=file["name"] else {return}
+            let ext=URL(fileURLWithPath:name).pathExtension
+            guard ["json","txt","csv"].contains(ext) else {return}
+            let panel=NSSavePanel()
+            panel.nameFieldStringValue="VSIS-evidence."+ext
+            if panel.runModal() == .OK,let file=panel.url {
+                do {try body.write(to:file,atomically:true,encoding:.utf8)} catch {NSAlert(error:error).runModal()}
+            }
         case "choose":
             let panel = NSOpenPanel()
             panel.canChooseDirectories = true
@@ -94,7 +169,7 @@ final class Workspace: NSObject, NSApplicationDelegate, WKUIDelegate, WKScriptMe
         window.isReleasedWhenClosed = false
         unlock()
     }
-    @objc func lock() { window.orderOut(nil); unlock() }
+    @objc func lock() { stopCamera(); web.evaluateJavaScript("if(page===8)clearScan()"); window.orderOut(nil); unlock() }
     func unlock() {
         auth = LAContext()
         auth.evaluatePolicy(.deviceOwnerAuthentication,localizedReason:"Open the VSIS aggregate workspace") { ok,_ in

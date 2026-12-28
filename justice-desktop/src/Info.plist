@@ -5,10 +5,10 @@
 <key>CFBundleName</key><string>VSIS</string>
 <key>CFBundleDisplayName</key><string>VSIS Justice Atlas</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>2.0.0</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSLocalNetworkUsageDescription</key><string>Connect to another VSIS workspace on your local network when you request sharing.</string>
 <key>NSNetworkVolumesUsageDescription</key><string>Read and publish the aggregate snapshots you select for your team.</string>
-</dict></plist>
+<key>NSCameraUsageDescription</key><string>Capture an outline of your hand locally. No frames are saved or sent.</string></dict></plist>

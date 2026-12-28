@@ -7,7 +7,15 @@ class Check:NSObject,WKNavigationDelegate {
         let code = """
         (()=>{
           const headings=[]
-          for(let i=0;i<7;i++){go(i);headings.push(document.querySelector('h1').textContent)}
+          for(let i=0;i<10;i++){go(i);headings.push(document.querySelector('h1').textContent)}
+          go(7);document.getElementById('sample').click()
+          const shadow=document.getElementById('atlasFrame').shadowRoot
+          if(!shadow.getElementById('register').innerText.includes('16:05')||!shadow.getElementById('terrain').childElementCount) throw Error('Evidence comparison failed')
+          go(8);scanDemo()
+          if(!document.getElementById('measurement').textContent.includes('Contour'))throw Error('Scanner analysis failed')
+          scene=1;go(0);if(document.querySelectorAll('#events circle').length!==1083)throw Error('Annual distribution failed')
+          scene=2;go(0);if(!document.getElementById('studyBody').textContent.includes('5,782'))throw Error('Call counts failed')
+          scene=0
           go(4); document.getElementById('label').value='Smoke sample'; saveCSV()
           if(!document.querySelector('#curve svg'))throw Error('Missing forecast')
           go(6)

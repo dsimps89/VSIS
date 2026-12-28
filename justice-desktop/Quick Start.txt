@@ -12,3 +12,9 @@ On a trusted LAN choose Intranet → Create invitation. Privately send the code 
 
 Public data and updates
 The supplied studies are historical and simulated. Optional public data and authorized CSV refreshes use the internet only when requested. Intranet sharing does not provide access to police systems or the private court worksheet.
+
+Version 2
+City atlas → Circuit replay uses the supplied Schedule C5 trace. Select a numbered area, compare three circuits or replay a full illustrative hour. Annual distribution replays 1,083 synthetic points with the supplied daily counts. Response time compares 5,782 synthetic calls by date and shows forecast errors.
+Evidence atlas → Load fictional comparison opens the five-sheet source atlas. Use the JSON export before quitting. This workspace is session-only. Do not enter real identifying data. No legal findings are inferred.
+Hand scanner → Test with a synthetic hand, or start the camera, capture an empty background and hold up an open palm. The local scanner measures foreground pixels and cannot verify identity. Use Touch ID for access.
+Study library → Choose the CKPS ZIP or the separate private VSIS study pack. It stays in memory. For the private pack, see Court flow for the restored tables. Quit to release all private material. Do not redistribute the pack.
