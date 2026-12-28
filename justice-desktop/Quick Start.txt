@@ -1,0 +1,14 @@
+VSIS Justice Atlas • macOS 14 and later
+Drag VSIS to Applications, eject the disk image and open VSIS from Applications. This build uses macOS Touch ID or the Mac login password. Command-L locks the window. No development tools are required on a recipient’s Mac. Unless the publisher has signed and notarized this copy, treat it as an internal test. If macOS refuses to open it, request the notarized release.
+
+Offline
+Open Overview and choose Replay. In Data studio, save the example to open Forecast lab. New observations belong in the CSV editor. Export important series before changing devices. Scenario results are simulations for research. Avoid any personal or confidential data.
+
+Team sharing
+Mount a trusted SMB drive in Finder. Choose Intranet → Choose folder and select a dedicated common folder on each device. The network folder’s permissions control who can write. Select a local series, then Publish to folder. Every publication is a new snapshot. Readers check every 30 seconds and keep a local copy. Archive older files before the folder exceeds 100 snapshots. Disconnect stops polling. No automatic publication.
+
+Direct sharing
+On a trusted LAN choose Intranet → Create invitation. Privately send the code to a second device, which pastes it and selects Join invitation. Send the generated reply back to the first device for Accept reply. Once connected, select a local series and Send to peer. The recipient confirms the transfer. If local network policies or WebKit prevent a direct link, use the shared folder. No external pairing service is used.
+
+Public data and updates
+The supplied studies are historical and simulated. Optional public data and authorized CSV refreshes use the internet only when requested. Intranet sharing does not provide access to police systems or the private court worksheet.

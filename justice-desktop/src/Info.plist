@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>VSIS</string>
+<key>CFBundleIdentifier</key><string>com.theopportune.vsis.justiceatlas</string>
+<key>CFBundleName</key><string>VSIS</string>
+<key>CFBundleDisplayName</key><string>VSIS Justice Atlas</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>Connect to another VSIS workspace on your local network when you request sharing.</string>
+<key>NSNetworkVolumesUsageDescription</key><string>Read and publish the aggregate snapshots you select for your team.</string>
+</dict></plist>
