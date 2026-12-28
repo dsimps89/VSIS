@@ -12,7 +12,7 @@ for arch in arm64 x86_64; do
   xcrun swiftc -swift-version 5 -O -target "$arch-apple-macos14.0" src/VSIS.swift -o "$D/$arch"
 done
 xcrun lipo -create "$D/arm64" "$D/x86_64" -output "$A/Contents/MacOS/VSIS"
-xcrun lipo -verify_arch arm64 x86_64 "$A/Contents/MacOS/VSIS"
+xcrun lipo "$A/Contents/MacOS/VSIS" -verify_arch arm64 x86_64
 if [[ -n "${VSIS_SIGN_ID:-}" ]]; then
  : "${VSIS_NOTARY:?Set a notarytool keychain profile}"
  codesign --force --timestamp --options runtime --sign "$VSIS_SIGN_ID" "$A"
@@ -40,5 +40,7 @@ test -x "$D/check/VSIS.app/Contents/MacOS/VSIS"
 test -L "$D/check/Applications"
 cmp "$D/check/VSIS.app/Contents/Resources/VSIS.html" VSIS.html
 codesign --verify --strict "$D/check/VSIS.app"
+xcrun swiftc -swift-version 5 src/Smoke.swift -o "$D/test-ui"
+"$D/test-ui" "$D/check/VSIS.app/Contents/Resources/VSIS.html"
 hdiutil detach "$D/check"
 shasum -a 256 out/VSIS.dmg
