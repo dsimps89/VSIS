@@ -28,7 +28,13 @@ class Check:NSObject,WKNavigationDelegate {
         """
         view.evaluateJavaScript(code){ result,error in
             if let problem=error { print("WebKit error",problem); exit(1) }
-            print("WebKit UI passed",result ?? "");exit(0)
+            print("WebKit UI passed",result ?? "")
+            view.takeSnapshot(with:nil){ image, error in
+                if let data=image?.tiffRepresentation, let bitmap=NSBitmapImageRep(data:data),let png=bitmap.representation(using:.png,properties:[:]) {
+                    try? png.write(to:URL(fileURLWithPath:"out/City-Atlas.png"))
+                }
+                exit(0)
+            }
         }
     }
 }
@@ -36,6 +42,9 @@ let check=Check()
 let config=WKWebViewConfiguration()
 config.websiteDataStore = .nonPersistent()
 let view=WKWebView(frame:NSRect(x:0,y:0,width:1280,height:900),configuration:config)
+let win=NSWindow(contentRect:view.frame,styleMask:[.titled],backing:.buffered,defer:false)
+win.contentView=view
+win.orderFrontRegardless()
 view.navigationDelegate=check
 let url=URL(fileURLWithPath:CommandLine.arguments[1])
 view.loadFileURL(url,allowingReadAccessTo:url.deletingLastPathComponent())
